@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Rukayya ❤️</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  background:black;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.screen{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.8s ease;
+  overflow-y:auto; /* Scroll if content too tall */
+}
+
+.screen.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+h1,h2{
+  margin:8px 0;
+}
+
+h1{font-size:24px;}
+h2{font-size:20px;}
+
+/* Responsive Paragraphs */
+p{
+  font-size:15px;
+  line-height:1.7;
+  max-width:90%;  /* Take up max 90% of screen width */
+  width:auto;      /* Responsive width */
+  margin:10px auto;
+  word-wrap: break-word; /* Prevent overflow of long words */
+  text-align:center;
+}
+
+/* Buttons & Inputs */
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:bold;
+  margin:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+
+input{
+  padding:10px;
+  border-radius:8px;
+  border:2px solid #ff4d6d;
+  background:transparent;
+  color:white;
+  font-size:14px;
+  text-align:center;
+  width:90%;          /* Responsive input width */
+  max-width:220px;
+}
+
+/* Glow effect */
+.glow{
+  text-shadow:0 0 12px #ff4d6d;
+}
+
+/* Ring animation */
+#ring{
+  font-size:60px;
+  margin:15px 0;
+  animation:pop 1.2s infinite alternate;
+}
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+
+/* Heart explosion */
+#heartExplosion span{
+  position:absolute;
+  font-size:16px;
+  animation:explode 1s forwards;
+}
+@keyframes explode{
+  0%{transform:translate(0,0);opacity:1;}
+  100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="screen1" class="screen active">
+  <h2 class="glow">Enter Our Special Date (DDMMYYYY)</h2>
+  <input type="password" id="pass">
+  <button onclick="checkPass()">Unlock ❤️</button>
+  <p id="error" style="color:#ff8080;"></p>
+</div>
+
+<!-- Love Lock Screen -->
+<div id="screen2" class="screen">
+  <h2 class="glow">Type: I Love You ❤️</h2>
+  <input type="text" id="loveInput">
+  <button onclick="unlockLove()">Open The Lock 🔐</button>
+  <p id="lockMsg"></p>
+</div>
+
+<!-- Confession -->
+<div id="confession" class="screen">
+  <h2 class="glow">My Confession 💌</h2>
+  <p id="story"></p>
+  <button onclick="nextProposal()">Continue ❤️</button>
+</div>
+
+<!-- Proposal -->
+<div id="proposal" class="screen">
+  <h2 class="glow">Rukayya… 💍</h2>
+  <div id="ring">💍</div>
+  <p>
+    From the day you followed me on Instagram… I saw you and thought… she is the most beautiful girl I’ve ever seen.<br>
+    On 1st Jan 2024 we started talking… after flirting so much, I said “I love you”.<br>
+    And no one ever made me blush like you did.<br>
+    On 3rd Jan 2024… we started our journey ❤️<br>
+    Whenever I’m with you… everything becomes cute.<br>
+    Even our silly joke — “Bihari hahaha” 😂<br>
+    Today I want to ask you something from my heart…
+  </p>
+  <h1 style="color:#ff4d6d;">Will You Marry Me? 💖</h1>
+  <button onclick="sayYes()">YES ❤️</button>
+</div>
+
+<!-- Final Promise -->
+<div id="final" class="screen">
+  <h2 class="glow">My Promise To You 🤍</h2>
+  <p>
+    I promise I will convince your family.<br>
+    I promise I will achieve my goals.<br>
+    I promise I will become the man you deserve.<br><br>
+    No matter what happens… I will fight for us.<br>
+    In every lifetime… I will choose you.<br><br>
+    Forever.<br>
+    I Love You Rukayya ❤️
+  </p>
+</div>
+
+<div id="heartExplosion"></div>
+
+<script>
+const correctPassword="03012024";
+
+/* Switch screens with fade */
+function switchScreen(current,next){
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(next).classList.add("active");
+}
+
+/* Password */
+function checkPass(){
+  let val=document.getElementById("pass").value;
+  if(val===correctPassword){
+    switchScreen("screen1","screen2");
+  } else{
+    document.getElementById("error").innerText="Wrong date 😅";
+  }
+}
+
+/* Love Lock */
+function unlockLove(){
+  let val=document.getElementById("loveInput").value;
+  if(val.toLowerCase()==="i love you"){
+    switchScreen("screen2","confession");
+    startStory();
+  } else{
+    document.getElementById("lockMsg").innerText="Say it properly 😏❤️";
+  }
+}
+
+/* Typing Confession */
+function startStory(){
+  let text="The day you followed me on Instagram… I couldn’t stop looking at your profile. You were so beautiful. Slowly I fell for you. Then on 1st Jan 2024 we started talking. After flirting so much… I told you I love you. And since 3rd Jan 2024… you became mine. ❤️";
+  let i=0;
+  let story=document.getElementById("story");
+  story.innerHTML="";
+  function type(){
+    if(i<text.length){
+      story.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,35);
+    }
+  }
+  type();
+}
+
+function nextProposal(){
+  switchScreen("confession","proposal");
+}
+
+/* Heart Explosion + Final */
+function sayYes(){
+  explodeHearts();
+  setTimeout(()=>{
+    switchScreen("proposal","final");
+  },1000);
+}
+
+function explodeHearts(){
+  for(let i=0;i<35;i++){
+    let heart=document.createElement("span");
+    heart.innerText="❤️";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.setProperty('--x',(Math.random()*500-250)+'px');
+    heart.style.setProperty('--y',(Math.random()*500-250)+'px');
+    document.getElementById("heartExplosion").appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
